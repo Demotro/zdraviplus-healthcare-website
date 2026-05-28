@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema
+xmlns:xs="http://www.w3.org/2001/XMLSchema"
+targetNamespace="urn:zdraviplus:schema"
+xmlns="urn:zdraviplus:schema"
+xmlns:tns="urn:zdraviplus:schema"
+elementFormDefault="qualified">
+
+<xs:element name="ZdravotniData">
+    <xs:complexType>
+    <xs:sequence>
+      <xs:element name="Logo" type="xs:anyURI"/>
+
+      <xs:element name="Sluzby">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Sluzba" maxOccurs="5">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Nazev" type="NonEmptyString"/>
+                  <xs:element name="Popis" type="xs:string"/>
+                  <xs:element name="Poskytovatel" type="xs:string"/>
+                  <xs:element name="Testy">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="Test" maxOccurs="unbounded">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <xs:element name="NazevTestu" type="NonEmptyString"/>
+                              <xs:element name="Trvani" type="xs:positiveInteger">
+                                <xs:annotation>
+                                  <xs:documentation>
+                                    Doba trvání testu v minutách.
+                                  </xs:documentation>
+                                </xs:annotation>
+                              </xs:element>
+                              <!-- restrikce #1: element Cena mezi 100 a 1000 -->
+                              <xs:element name="Cena">
+                                <xs:annotation>
+                                  <xs:documentation>
+                                    Cena testu v CZK.
+                                  </xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:positiveInteger">
+                                    <xs:minInclusive value="100"/>
+                                    <xs:maxInclusive value="1000"/>
+                                  </xs:restriction>
+                                </xs:simpleType>
+                              </xs:element>
+                            </xs:sequence>
+                            <!-- restrikce #2: element Kód musí obsahovat 2 velká písmena a 2 čísla -->
+                            <xs:attribute name="Kod" use="required">
+                              <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                  <xs:pattern value="[A-Z]{2}\d{2}"/>
+                                </xs:restriction>
+                              </xs:simpleType>
+                            </xs:attribute>
+                            <xs:attribute name="Povinne" type="xs:boolean" use="required"/>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+                <xs:attribute name="id" type="xs:ID" use="required"/>
+                <!-- restrikce #3: atribut Pozice musí být mezi 1 a 5 -->
+                <xs:attribute name="Pozice" use="required">
+                  <xs:simpleType>
+                    <xs:restriction base="xs:positiveInteger">
+                      <xs:minInclusive value="1"/>
+                      <xs:maxInclusive value="5"/>
+                    </xs:restriction>
+                  </xs:simpleType>
+                </xs:attribute>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="Ordinace">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="OrdinacniDoba" maxOccurs="5">
+              <xs:complexType>
+                <xs:sequence/>
+                <!-- restrikce #4: atribut Den může mít pouze hodnotu Pondeli, Utery, Streda, Ctvrtek nebo Patek -->
+                <xs:attribute name="Den" use="required">
+                  <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                      <xs:enumeration value="Pondeli"/>
+                      <xs:enumeration value="Utery"/>
+                      <xs:enumeration value="Streda"/>
+                      <xs:enumeration value="Ctvrtek"/>
+                      <xs:enumeration value="Patek"/>
+                    </xs:restriction>
+                  </xs:simpleType>
+                </xs:attribute>
+                <!-- restrikce #5: atribut OteviraciCas musí být ve formátu XX:XX -->
+                <xs:attribute name="OteviraciCas" use="required">
+                  <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                      <xs:pattern value="\d{2}:\d{2}"/>
+                    </xs:restriction>
+                  </xs:simpleType>
+                </xs:attribute>
+                <!-- restrikce #6: atribut ZaviraciCas musí být ve formátu XX:XX -->
+                <xs:attribute name="ZaviraciCas" use="required">
+                  <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                      <xs:pattern value="\d{2}:\d{2}"/>
+                    </xs:restriction>
+                  </xs:simpleType>
+                </xs:attribute>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Poznamka" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Text">
+                    <xs:complexType mixed="true">
+                      <xs:sequence>
+                        <xs:element name="Odkaz" minOccurs="0">
+                          <xs:complexType>
+                            <xs:simpleContent>
+                              <xs:extension base="xs:string">
+                                <xs:attribute name="href" type="xs:anyURI" use="required"/>
+                              </xs:extension>
+                            </xs:simpleContent>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+        <xs:unique name="UnikatniDen">
+          <xs:selector xpath="tns:OrdinacniDoba"/>
+          <xs:field xpath="@Den"/>
+        </xs:unique>
+      </xs:element>
+
+      <xs:element name="Novinky">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Novinka" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Nadpis" type="NonEmptyString"/>
+                  <xs:element name="Datum" type="xs:date"/>
+                  <xs:element name="Text" type="xs:string"/>
+                </xs:sequence>
+                <xs:attribute name="id" type="xs:ID" use="required"/>
+                <xs:attribute name="Priorita" type="xs:positiveInteger" use="optional"/>
+                <xs:attribute name="Autor" type="NonEmptyString" use="optional"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Aktualita" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Text">
+                    <xs:complexType mixed="true">
+                      <xs:sequence>
+                        <xs:element name="Odkaz" minOccurs="0">
+                          <xs:complexType>
+                            <xs:simpleContent>
+                              <xs:extension base="xs:string">
+                                <xs:attribute name="href" type="xs:anyURI" use="required"/>
+                              </xs:extension>
+                            </xs:simpleContent>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="Onas">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Popis">
+              <xs:complexType mixed="true">
+                <xs:sequence>
+                  <xs:element name="Organizace" type="NonEmptyString"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Tym">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Zamestnanec" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="Fotografie" type="xs:anyURI"/>
+                        <xs:element name="Titul" type="NonEmptyString"/>
+                        <xs:element name="Jmeno" type="NonEmptyString"/>
+                        <xs:element name="Prijmeni" type="NonEmptyString"/>
+                        <xs:element name="Specializace" type="NonEmptyString"/>
+                        <xs:element name="Popis" type="xs:string"/>
+                        <xs:element name="KontaktInfo">
+                          <xs:complexType>
+                            <xs:sequence>
+                              <!-- restrikce #7: element Telefon ve tvaru +420 XXX XXX XXX -->
+                              <xs:element name="Telefon">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string">
+                                    <xs:pattern value="\+420 [0-9]{3} [0-9]{3} [0-9]{3}"/>
+                                  </xs:restriction>
+                                </xs:simpleType>
+                              </xs:element>
+                              <!-- restrikce #8: element Email ve tvaru jmeno.prijmeni@zdraviplus.cz -->
+                              <xs:element name="Email">
+                                <xs:simpleType>
+                                  <xs:restriction base="xs:string">
+                                    <xs:pattern value="[a-z]+\.[a-z]+@zdraviplus\.cz"/>
+                                  </xs:restriction>
+                                </xs:simpleType>
+                              </xs:element>
+                            </xs:sequence>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                      <xs:attribute name="id" type="xs:ID" use="required"/>
+                      <xs:attribute name="DatumNastupu" type="xs:date" use="optional"/>
+                      <!-- restrikce #9: atribut typUvazku může být "plny", "polo" nebo "zkraceny" -->
+                      <xs:attribute name="TypUvazku" use="optional">
+                        <xs:simpleType>
+                          <xs:restriction base="xs:string">
+                            <xs:enumeration value="plny"/>
+                            <xs:enumeration value="polo"/>
+                            <xs:enumeration value="zkraceny"/>
+                          </xs:restriction>
+                        </xs:simpleType>
+                      </xs:attribute>
+                      <xs:attribute name="Oddeleni" type="NonEmptyString" use="optional"/>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="Kontakt">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Organizace" type="NonEmptyString"/>
+            <xs:element name="Adresa">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Ulice" type="NonEmptyString"/>
+                  <!-- restrikce #10: element PSC ve formátu "XXX XX" -->
+                  <xs:element name="PSC">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:pattern value="\d{3} \d{2}"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Mesto" type="NonEmptyString"/>
+                  <!-- restrikce #11 - stejné s #7: element Telefon ve tvaru +420 XXX XXX XXX -->
+                  <xs:element name="Telefon">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:pattern value="\+420 [0-9]{3} [0-9]{3} [0-9]{3}"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <!-- restrikce #12: element Email ve tvaru info@zdraviplus.cz -->
+                  <xs:element name="Email">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:pattern value="[a-z]+@zdraviplus\.cz"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Logo" type="xs:anyURI" minOccurs="0"/>
+            <xs:element name="Url" type="xs:anyURI" minOccurs="0"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+</xs:element>
+
+<!-- restrikce #13: globální restrikce, která zaručuje, že textové pole není prázdné -->
+<xs:simpleType name="NonEmptyString">
+  <xs:restriction base="xs:string">
+    <xs:minLength value="1"/>
+  </xs:restriction>
+</xs:simpleType>
+
+</xs:schema>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ZdravotniData
+xmlns="urn:zdraviplus:schema"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:schemaLocation="urn:zdraviplus:schema schema.xsd">
+
+<Logo>assets/logo.png</Logo>
+
+<Sluzby>
+  <Sluzba id="s1" Pozice="1">
+    <Nazev>Praktické lékařství pro dospělé</Nazev>
+    <Popis>Nabízíme komplexní zdravotní péči v oblasti praktického lékařství pro dospělé, včetně individuálních konzultací, diagnostických vyšetření, léčebných postupů a preventivních opatření, které zajišťují včasné odhalení a efektivní řešení běžných zdravotních problémů.</Popis>
+    <Poskytovatel>ZdraviPlus</Poskytovatel>
+    <Testy>
+      <Test Kod="EK01" Povinne="true">
+        <NazevTestu>EKG</NazevTestu>
+        <Trvani>15</Trvani>
+        <Cena>200</Cena>
+      </Test>
+    </Testy>
+  </Sluzba>
+
+  <Sluzba id="s2" Pozice="2">
+    <Nazev>Fyzioterapie</Nazev>
+    <Popis>Poskytujeme profesionální fyzioterapeutické služby, zahrnující detailní posouzení pohybového aparátu, individuální rehabilitační plány, manuální terapii, cvičební programy a další specializované metody, které podporují rychlou a efektivní obnovu funkčnosti a zmírnění bolesti.</Popis>
+    <Poskytovatel>ZdraviPlus</Poskytovatel>
+    <Testy>
+      <Test Kod="RP01" Povinne="true">
+        <NazevTestu>Rehabilitační posouzení</NazevTestu>
+        <Trvani>30</Trvani>
+        <Cena>300</Cena>
+      </Test>
+    </Testy>
+  </Sluzba>
+
+  <Sluzba id="s3" Pozice="3">
+    <Nazev>Interní vyšetření</Nazev>
+    <Popis>Provádíme precizní interní vyšetření, včetně laboratorních testů, komplexních diagnostických procedur, monitorování vitálních funkcí, specializovaných vyšetření a analýz, které umožňují přesné stanovení vnitřních onemocnění a následnou optimalizaci léčebných strategií.</Popis>
+    <Poskytovatel>ZdraviPlus</Poskytovatel>
+    <Testy>
+      <Test Kod="UZ01" Povinne="true">
+        <NazevTestu>Ultrazvuk</NazevTestu>
+        <Trvani>20</Trvani>
+        <Cena>400</Cena>
+      </Test>
+    </Testy>
+  </Sluzba>
+
+  <Sluzba id="s4" Pozice="5">
+    <Nazev>Diagnostické testy</Nazev>
+    <Popis>Provádíme široké spektrum diagnostických testů, včetně krevních testů, EKG, rentgenových vyšetření, ultrazvukového vyšetření a dalších specializovaných metod, které pomáhají přesně stanovit diagnózu a následně navrhnout účinnou léčbu.</Popis>
+    <Poskytovatel>ZdraviPlus</Poskytovatel>
+    <Testy>
+      <Test Kod="RX01" Povinne="true">
+        <NazevTestu>Rentgen</NazevTestu>
+        <Trvani>25</Trvani>
+        <Cena>500</Cena>
+      </Test>
+    </Testy>
+  </Sluzba>
+
+  <Sluzba id="s5" Pozice="4">
+    <Nazev>Preventivní prohlídky</Nazev>
+    <Popis>Realizujeme pravidelné preventivní prohlídky, zahrnující komplexní posouzení zdravotního stavu, screeningové testy, individuální hodnocení rizik, konzultace s odborníky a poradenství, které pomáhají včas identifikovat potenciální zdravotní problémy a předejít vážným komplikacím.</Popis>
+    <Poskytovatel>ZdraviPlus</Poskytovatel>
+    <Testy>
+      <Test Kod="KT01" Povinne="false">
+        <NazevTestu>Krevní testy</NazevTestu>
+        <Trvani>10</Trvani>
+        <Cena>150</Cena>
+      </Test>
+    </Testy>
+  </Sluzba>
+</Sluzby>
+
+<Ordinace>
+  <OrdinacniDoba Den="Pondeli" OteviraciCas="08:00" ZaviraciCas="16:00" />
+  <OrdinacniDoba Den="Utery" OteviraciCas="08:00" ZaviraciCas="18:00" />
+  <OrdinacniDoba Den="Streda" OteviraciCas="08:00" ZaviraciCas="14:00" />
+  <OrdinacniDoba Den="Ctvrtek" OteviraciCas="08:00" ZaviraciCas="16:00" />
+  <OrdinacniDoba Den="Patek" OteviraciCas="08:00" ZaviraciCas="12:00" />
+  <Poznamka>
+    <Text>Doporučujeme objednání do ordinace telefonicky na konkrétní čas v sekci <Odkaz href="#kontakt">Kontakt</Odkaz>. Pokud máte akutní problém, nebo se Vám nedaří dovolat, můžete přijít i bez objednání v běžných ordinačních hodinách.</Text>
+  </Poznamka>
+</Ordinace>
+
+<Novinky>
+  <Novinka id="n1" Priorita="1">
+    <Nadpis>Nové oddělení fyzioterapie</Nadpis>
+    <Datum>2025-04-01</Datum>
+    <Text>Otevřeli jsme nové fyzioterapeutické oddělení vybavené moderními přístroji.</Text>
+  </Novinka>
+
+  <Novinka id="n2" Autor="MUDr. Jana Holubová">
+    <Nadpis>Dovolená MUDr. Holubové</Nadpis>
+    <Datum>2025-03-15</Datum>
+    <Text>MUDr. Holubová má dovolenou do 22. března. Zastupuje ji MUDr. Černý.</Text>
+  </Novinka>
+
+  <Aktualita>
+    <Text>května rozšiřujeme ordinační hodiny praktického lékaře pro dospělé. Více informací brzy najdete v sekci <Odkaz href="#ordinace">Ordinační doba</Odkaz>.</Text>
+  </Aktualita>
+</Novinky>
+
+<Onas>
+  <Popis><Organizace>ZdravíPlus</Organizace> je moderní zdravotnické zařízení v centru Prahy. Naším cílem je poskytovat kvalitní a dostupnou péči ve spolupráci s profesionálním týmem lékařů a terapeutů.</Popis>
+  <Tym>
+    <Zamestnanec id="z1" DatumNastupu="2020-05-01" TypUvazku="plny" Oddeleni="Praktické lékařství">
+      <Fotografie>assets/holubova.png</Fotografie>
+      <Titul>MUDr.</Titul>
+      <Jmeno>Jana</Jmeno>
+      <Prijmeni>Holubová</Prijmeni>
+      <Specializace>praktická lékařka</Specializace>
+      <Popis>Absolventka 1. lékařské fakulty UK v Praze. Více než 15 let praxe v oblasti praktického lékařství pro dospělé. Zaměřuje se na prevenci civilizačních onemocnění.</Popis>
+      <KontaktInfo>
+        <Telefon>+420 943 483 232</Telefon>
+        <Email>jana.holubova@zdraviplus.cz</Email>
+      </KontaktInfo>
+    </Zamestnanec>
+
+    <Zamestnanec id="z2" DatumNastupu="2019-09-15" TypUvazku="polo" Oddeleni="Interní vyšetření">
+      <Fotografie>assets/cerny.png</Fotografie>
+      <Titul>MUDr.</Titul>
+      <Jmeno>Adam</Jmeno>
+      <Prijmeni>Černý</Prijmeni>
+      <Specializace>internista</Specializace>
+      <Popis>Specialista v oboru vnitřního lékařství s dlouholetou praxí na interním oddělení FN Motol. Věnuje se také diagnostice a sledování chronických onemocnění.</Popis>
+      <KontaktInfo>
+        <Telefon>+420 943 483 233</Telefon>
+        <Email>adam.cerny@zdraviplus.cz</Email>
+      </KontaktInfo>
+    </Zamestnanec>
+
+    <Zamestnanec id="z3" DatumNastupu="2021-01-10" TypUvazku="zkraceny" Oddeleni="Fyzioterapie">
+      <Fotografie>assets/mala.png</Fotografie>
+      <Titul>Mgr.</Titul>
+      <Jmeno>Eliška</Jmeno>
+      <Prijmeni>Malá</Prijmeni>
+      <Specializace>fyzioterapeutka</Specializace>
+      <Popis>Vystudovala fyzioterapii na Fakultě tělesné výchovy a sportu UK. Specializuje se na rehabilitaci po úrazech a léčbu bolestí zad moderními metodami.</Popis>
+      <KontaktInfo>
+        <Telefon>+420 943 483 234</Telefon>
+        <Email>eliska.mala@zdraviplus.cz</Email>
+      </KontaktInfo>
+    </Zamestnanec>
+  </Tym>
+</Onas>
+
+<Kontakt>
+  <Organizace>ZdravíPlus</Organizace>
+  <Adresa>
+    <Ulice>U Zdravé Cesty 12</Ulice>
+    <PSC>110 00</PSC>
+    <Mesto>Praha</Mesto>
+    <Telefon>+420 777 777 777</Telefon>
+    <Email>info@zdraviplus.cz</Email>
+  </Adresa>
+</Kontakt>
+
+</ZdravotniData>

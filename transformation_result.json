@@ -1,0 +1,224 @@
+
+{
+    "logo":"assets/logo.png",
+    "sluzby":{
+        "sekce":"Naše služby",
+        "sluzba":[
+            
+            {
+                "id":"s1",
+                "pozice":"1",
+                "nazev":"Praktické lékařství pro dospělé",
+                "popis":"Nabízíme komplexní zdravotní péči v oblasti praktického lékařství pro dospělé, včetně individuálních konzultací, diagnostických vyšetření, léčebných postupů a preventivních opatření, které zajišťují včasné odhalení a efektivní řešení běžných zdravotních problémů.",
+                "poskytovatel":"ZdraviPlus",
+                "testy":[
+                    
+                    {
+                        "kod":"EK01",
+                        "povinne":"true",
+                        "nazevTestu":"EKG",
+                        "trvani":"15",
+                        "cena":"200"
+                    }
+                    
+                ]
+            }
+            ,
+            {
+                "id":"s2",
+                "pozice":"2",
+                "nazev":"Fyzioterapie",
+                "popis":"Poskytujeme profesionální fyzioterapeutické služby, zahrnující detailní posouzení pohybového aparátu, individuální rehabilitační plány, manuální terapii, cvičební programy a další specializované metody, které podporují rychlou a efektivní obnovu funkčnosti a zmírnění bolesti.",
+                "poskytovatel":"ZdraviPlus",
+                "testy":[
+                    
+                    {
+                        "kod":"RP01",
+                        "povinne":"true",
+                        "nazevTestu":"Rehabilitační posouzení",
+                        "trvani":"30",
+                        "cena":"300"
+                    }
+                    
+                ]
+            }
+            ,
+            {
+                "id":"s3",
+                "pozice":"3",
+                "nazev":"Interní vyšetření",
+                "popis":"Provádíme precizní interní vyšetření, včetně laboratorních testů, komplexních diagnostických procedur, monitorování vitálních funkcí, specializovaných vyšetření a analýz, které umožňují přesné stanovení vnitřních onemocnění a následnou optimalizaci léčebných strategií.",
+                "poskytovatel":"ZdraviPlus",
+                "testy":[
+                    
+                    {
+                        "kod":"UZ01",
+                        "povinne":"true",
+                        "nazevTestu":"Ultrazvuk",
+                        "trvani":"20",
+                        "cena":"400"
+                    }
+                    
+                ]
+            }
+            ,
+            {
+                "id":"s5",
+                "pozice":"4",
+                "nazev":"Preventivní prohlídky",
+                "popis":"Realizujeme pravidelné preventivní prohlídky, zahrnující komplexní posouzení zdravotního stavu, screeningové testy, individuální hodnocení rizik, konzultace s odborníky a poradenství, které pomáhají včas identifikovat potenciální zdravotní problémy a předejít vážným komplikacím.",
+                "poskytovatel":"ZdraviPlus",
+                "testy":[
+                    
+                    {
+                        "kod":"KT01",
+                        "povinne":"false",
+                        "nazevTestu":"Krevní testy",
+                        "trvani":"10",
+                        "cena":"150"
+                    }
+                    
+                ]
+            }
+            ,
+            {
+                "id":"s4",
+                "pozice":"5",
+                "nazev":"Diagnostické testy",
+                "popis":"Provádíme široké spektrum diagnostických testů, včetně krevních testů, EKG, rentgenových vyšetření, ultrazvukového vyšetření a dalších specializovaných metod, které pomáhají přesně stanovit diagnózu a následně navrhnout účinnou léčbu.",
+                "poskytovatel":"ZdraviPlus",
+                "testy":[
+                    
+                    {
+                        "kod":"RX01",
+                        "povinne":"true",
+                        "nazevTestu":"Rentgen",
+                        "trvani":"25",
+                        "cena":"500"
+                    }
+                    
+                ]
+            }
+            
+        ]
+    },
+    "ordinace":{
+        "sekce":"Ordinační doba",
+        "ordinacnidoba":[
+            
+            {
+                "den":"Pondeli",
+                "otevreno":"08:00",
+                "zavreno":"16:00"
+            }
+            ,
+            {
+                "den":"Utery",
+                "otevreno":"08:00",
+                "zavreno":"18:00"
+            }
+            ,
+            {
+                "den":"Streda",
+                "otevreno":"08:00",
+                "zavreno":"14:00"
+            }
+            ,
+            {
+                "den":"Ctvrtek",
+                "otevreno":"08:00",
+                "zavreno":"16:00"
+            }
+            ,
+            {
+                "den":"Patek",
+                "otevreno":"08:00",
+                "zavreno":"12:00"
+            }
+            
+        ]
+        , "poznamka":"Doporučujeme objednání do ordinace telefonicky na konkrétní čas v sekci Kontakt. Pokud máte akutní problém, nebo se Vám nedaří dovolat, můžete přijít i bez objednání v běžných ordinačních hodinách."
+    },
+    "novinky":{
+        "sekce":"Novinky",
+        "novinka":[
+            
+            {
+                "id":"n1",
+                "priorita":"1",
+                "nadpis":"Nové oddělení fyzioterapie",
+                "datum":"2025-04-01",
+                "text":"Otevřeli jsme nové fyzioterapeutické oddělení vybavené moderními přístroji."
+            }
+            ,
+            {
+                "id":"n2",
+                "autor":"MUDr. Jana Holubová",
+                "nadpis":"Dovolená MUDr. Holubové",
+                "datum":"2025-03-15",
+                "text":"MUDr. Holubová má dovolenou do 22. března. Zastupuje ji MUDr. Černý."
+            }
+            
+        ]
+        , "aktualita":"května rozšiřujeme ordinační hodiny praktického lékaře pro dospělé. Více informací brzy najdete v sekci Ordinační doba."
+    },
+    "onas":{
+        "sekce":"O nás",
+        "popis":"ZdravíPlus je moderní zdravotnické zařízení v centru Prahy. Naším cílem je poskytovat kvalitní a dostupnou péči ve spolupráci s profesionálním týmem lékařů a terapeutů.",
+        "tym":[
+        
+        {
+            "id":"z1",
+            "datumNastupu":"2020-05-01",
+            "typUVazku":"plny",
+            "oddeleni":"Praktické lékařství",
+            "fotografie":"assets/holubova.png",
+            "jmeno":"MUDr. Jana Holubová",
+            "specializace":"praktická lékařka",
+            "popis":"Absolventka 1. lékařské fakulty UK v Praze. Více než 15 let praxe v oblasti praktického lékařství pro dospělé. Zaměřuje se na prevenci civilizačních onemocnění.",
+            "telefon":"+420 943 483 232",
+            "email":"jana.holubova@zdraviplus.cz"
+        }
+        ,
+        {
+            "id":"z2",
+            "datumNastupu":"2019-09-15",
+            "typUVazku":"polo",
+            "oddeleni":"Interní vyšetření",
+            "fotografie":"assets/cerny.png",
+            "jmeno":"MUDr. Adam Černý",
+            "specializace":"internista",
+            "popis":"Specialista v oboru vnitřního lékařství s dlouholetou praxí na interním oddělení FN Motol. Věnuje se také diagnostice a sledování chronických onemocnění.",
+            "telefon":"+420 943 483 233",
+            "email":"adam.cerny@zdraviplus.cz"
+        }
+        ,
+        {
+            "id":"z3",
+            "datumNastupu":"2021-01-10",
+            "typUVazku":"zkraceny",
+            "oddeleni":"Fyzioterapie",
+            "fotografie":"assets/mala.png",
+            "jmeno":"Mgr. Eliška Malá",
+            "specializace":"fyzioterapeutka",
+            "popis":"Vystudovala fyzioterapii na Fakultě tělesné výchovy a sportu UK. Specializuje se na rehabilitaci po úrazech a léčbu bolestí zad moderními metodami.",
+            "telefon":"+420 943 483 234",
+            "email":"eliska.mala@zdraviplus.cz"
+        }
+        
+        ]
+    },
+    "kontakt":{
+        "sekce":"Kontakt",
+        "organizace":"ZdravíPlus",
+        "adresa":
+        {
+            "ulice":"U Zdravé Cesty 12",
+            "psc":"110 00",
+            "mesto":"Praha",
+            "telefon":"+420 777 777 777",
+            "email":"info@zdraviplus.cz"
+        }
+        
+    }
+}
