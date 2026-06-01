@@ -39,28 +39,6 @@ The project presents healthcare services, opening hours, news, team members and 
 - JSON
 - Schema.org microdata
 
-## Project Structure
-
-```text
-zdraviplus-healthcare-website/
-├── index.html
-├── style.css
-├── data.xml
-├── schema.xsd
-├── xml-to-json.xslt
-├── xml-to-html.xslt
-├── transformation_result.json
-├── README.md
-└── assets/
-    ├── logo.png
-    ├── cerny.png
-    ├── holubova.png
-    ├── mala.png
-    ├── facebook_icon.png
-    ├── instagram_icon.png
-    └── x_icon.png
-```
-
 ## Files
 
 - `index.html` - main static website page
