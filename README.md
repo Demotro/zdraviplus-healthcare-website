@@ -1,8 +1,43 @@
-# ZdraviPlus Healthcare Website
+# Static Healthcare Website
 
-Static website for a fictional healthcare center called ZdraviPlus.
+A static healthcare website for a fictional medical center, built with HTML, CSS, XML, XSD, XSLT and JSON.
 
-The project includes a web page created with HTML and CSS. It also contains XML data, an XSD schema, XSLT transformations and a JSON transformation output.
+The project presents healthcare services, opening hours, news, team members and contact information. It demonstrates a structured XML data source, XML schema validation, XSLT transformations and generated JSON output.
+
+## Highlights
+
+- Static website built with HTML and CSS
+- Structured XML data source
+- XML validation using XSD schema
+- XSLT transformation from XML to JSON output
+- XSLT transformation from XML to HTML structure
+- Generated JSON output
+- Semantic HTML structure
+- Schema.org microdata
+- Organized assets folder with images, logo and social icons
+
+## Features
+
+- Healthcare services section
+- Opening hours section
+- News articles section
+- Organization information section
+- Team members section with images
+- Contact information and social media links
+- External CSS styling
+- Structured XML data storage
+- XML validation using XSD
+- XML transformation using XSLT
+
+## Technologies
+
+- HTML5
+- CSS3
+- XML
+- XSD
+- XSLT
+- JSON
+- Schema.org microdata
 
 ## Project Structure
 
@@ -26,42 +61,54 @@ zdraviplus-healthcare-website/
     └── x_icon.png
 ```
 
-## Technologies Used
+## Files
 
-- HTML5
-- CSS3
-- XML
-- XSD
-- XSLT
-- JSON
+- `index.html` - main static website page
+- `style.css` - website styling
+- `data.xml` - structured XML data source
+- `schema.xsd` - XML schema used for validation
+- `xml-to-json.xslt` - XSLT stylesheet for generating JSON output from XML
+- `xml-to-html.xslt` - XSLT stylesheet for generating HTML output from XML
+- `transformation_result.json` - generated JSON output from XML data
+- `assets/` - images, logo and social media icons
 
-## Project Description
+## Website Content
 
-The website presents a fictional healthcare center. It includes medical services, opening hours, news, information about the organization, employees, contact details and social media links.
+The website includes:
 
-The project also demonstrates working with structured XML data, XML validation using XSD, data transformation using XSLT and JSON output generation.
+- healthcare services
+- opening hours
+- news articles
+- organization information
+- team members
+- contact information
+- social media links
 
-## Files Description
+## Structured Data and Transformations
 
-- `index.html` – main web page
-- `style.css` – website styling
-- `data.xml` – structured XML data
-- `schema.xsd` – schema for XML validation
-- `xml-to-json.xslt` – transforms XML data into JSON
-- `xml-to-html.xslt` – transforms XML data into HTML
-- `transformation_result.json` – JSON output generated from XML data
-- `assets/` – folder with images, logo and icons
+The project uses XML to store structured healthcare-related data.
+
+The XML data includes services, diagnostic tests, opening hours, news articles, organization information, team members and contact details.
+
+The XML structure is validated using the included `schema.xsd` file.
+
+The project includes two XSLT files:
+
+- `xml-to-json.xslt` - transforms XML data into JSON output
+- `xml-to-html.xslt` - transforms XML data into HTML structure
+
+The generated JSON output is stored in `transformation_result.json`.
 
 ## How to Run
 
 No installation is required.
 
-Open the `index.html` file in a web browser.
+Open the website directly in a browser:
 
-## Purpose
+```text
+index.html
+```
 
-This project was created as a school project focused on HTML, CSS, XML, XSD, XSLT and JSON.
+## Disclaimer
 
-## License
-
-This project is intended for educational purposes.
+This is a fictional healthcare website created to demonstrate static web development and structured data processing.
